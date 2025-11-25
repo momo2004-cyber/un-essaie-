@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Guidini - Transport Étudiants Koléa</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-sA+4LAbM+e3pC8Jqge0T23UKCZp6J7zxkM6Y7R1yxkA=" crossorigin=""/>
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span>K-Guidini</span>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#trajets">Trajets</a></li>
+                <li><a href="#carte">Carte</a></li>
+                <li><a href="#communaute">Communauté</a></li>
+                <li><a href="#questionnaire">Questionnaire</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero" id="accueil">
+    <h1>🎓 K-Guidini - Votre guide transport à Koléa</h1>
+    <p>Simplifiez vos déplacements étudiants avec des informations en temps réel</p>
+    <div class="hero-buttons">
+        <button class="cta-button" onclick="scrollToSection('trajets')">Découvrir les Trajets</button>
+        <a href="https://www.esc-alger.dz/fr/" target="_blank">
+            <button class="cta-button esc-btn">🏫 Visiter l'ESC Alger</button>
+        </a>
+    </div>
+</section>
+
+<div class="container">
+
+    <!-- Statistiques -->
+    <div class="stats">
+        <div class="stat-card"><div class="stat-icon">🚌</div><div class="stat-number">12</div><div class="stat-label">Lignes de Bus</div></div>
+        <div class="stat-card"><div class="stat-icon">🚕</div><div class="stat-number">8</div><div class="stat-label">Stations de Taxi</div></div>
+        <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-number">1200+</div><div class="stat-label">Étudiants Utilisateurs</div></div>
+        <div class="stat-card"><div class="stat-icon">💬</div><div class="stat-number">350+</div><div class="stat-label">Signalements Communautaires</div></div>
+    </div>
+
+    <!-- Trajets populaires -->
+    <section id="trajets">
+        <h2 class="section-title">🗺️ Trajets Populaires</h2>
+        <div class="trajets-grid">
+            <!-- Trajets exemples -->
+            <div class="trajet-card">
+                <div class="trajet-header"><span class="trajet-type">🚌 Bus</span><span class="trajet-time">15 min</span></div>
+                <div class="trajet-route">Centre Koléa ➜ ESC</div>
+                <div class="trajet-details">📍 Place de la Mairie - Horaires: 7h00 - 18h00</div>
+            </div>
+            <div class="trajet-card">
+                <div class="trajet-header"><span class="trajet-type">🚕 Taxi</span><span class="trajet-time">10 min</span></div>
+                <div class="trajet-route">Gare Routière ➜ Campus</div>
+                <div class="trajet-details">📍 Gare Centrale - Disponible: 6h00 - 21h00</div>
+            </div>
+            <div class="trajet-card">
+                <div class="trajet-header"><span class="trajet-type">🚌 Bus</span><span class="trajet-time">20 min</span></div>
+                <div class="trajet-route">Koléa ➜ Alger Centre</div>
+                <div class="trajet-details">📍 Station Principale - Horaires: 6h00 - 19h30</div>
+            </div>
+            <div class="trajet-card">
+                <div class="trajet-header"><span class="trajet-type">🚕 Taxi Collectif</span><span class="trajet-time">12 min</span></div>
+                <div class="trajet-route">Koléa ➜ Bou Ismail</div>
+                <div class="trajet-details">📍 Marché Central - Disponible: 7h00 - 20h00</div>
+            </div>
+            <div class="trajet-card">
+                <div class="trajet-header"><span class="trajet-type">🚶 À Pied</span><span class="trajet-time">25 min</span></div>
+                <div class="trajet-route">Cité Universitaire ➜ Centre Ville</div>
+                <div class="trajet-details">📍 Avenue Principale - Bien éclairé et sécurisé</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carte Interactive -->
+    <section id="carte">
+        <h2 class="section-title">🗺️ Carte Interactive</h2>
+        <div id="map" class="map-container"></div>
+    </section>
+
+    <!-- Communauté -->
+    <section id="communaute">
+        <h2 class="section-title">💬 Communauté</h2>
+        <div class="community-feed">
+            <div class="post"><div class="post-header"><span class="post-author">Amine</span><span class="post-time">2h ago</span></div><div class="post-content">Super appli, pratique pour ne pas rater le bus !</div></div>
+            <div class="post"><div class="post-header"><span class="post-author">Sara</span><span class="post-time">1 jour ago</span></div><div class="post-content">Très utile pour organiser mes trajets vers ESC.</div></div>
+        </div>
+    </section>
+
+    <!-- Questionnaire -->
+    <section id="questionnaire">
+        <h2 class="section-title">📝 Questionnaire Étudiant</h2>
+        <form id="student-form">
+            <div class="form-group"><label>Nom</label><input type="text" name="nom" required></div>
+            <div class="form-group"><label>Prénom</label><input type="text" name="prenom" required></div>
+            <div class="form-group"><label>Âge</label><input type="number" name="age" required></div>
+            <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+            <div class="form-group"><label>Établissement</label><input type="text" name="etablissement" placeholder="Ex: ESC, Université..." required></div>
+            <div class="form-group">
+                <label>Quel moyen de transport utilisez-vous le plus ? *</label>
+                <select name="transport">
+                    <option>-- Choisir --</option>
+                    <option>Bus</option>
+                    <option>Taxi</option>
+                    <option>À pied</option>
+                    <option>Vélo</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Quelles fonctionnalités aimeriez-vous voir sur K-Guidini ?</label><textarea name="fonctionnalite" placeholder="Partagez vos idées..."></textarea></div>
+            <div class="form-group"><label>Principales difficultés rencontrées dans vos déplacements ?</label><textarea name="difficultes" placeholder="Ex: horaires, prix, sécurité..."></textarea></div>
+            <button type="submit" class="submit-btn">Envoyer</button>
+        </form>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2 class="section-title">📞 Contact & Informations</h2>
+        <p>Email: contact@k-guidini.com<br>WhatsApp: +213 XXX XXX XXX<br>📍 Koléa, Tipaza, Algérie<br>⏰ Disponible 7j/7</p>
+        <form id="contact-form">
+            <div class="form-group"><label>Nom</label><input type="text" name="contact_nom" required></div>
+            <div class="form-group"><label>Email</label><input type="email" name="contact_email" required></div>
+            <div class="form-group"><label>Message</label><textarea name="contact_message" required></textarea></div>
+            <button type="submit" class="submit-btn">Envoyer</button>
+        </form>
+    </section>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section"><h3>K-Guidini</h3><p>Votre compagnon de mobilité étudiante à Koléa</p></div>
+        <div class="footer-section"><h3>Navigation</h3>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#trajets">Trajets</a></li>
+                <li><a href="#carte">Carte</a></li>
+                <li><a href="#communaute">Communauté</a></li>
+                <li><a href="#questionnaire">Questionnaire</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section"><h3>Suivez-nous</h3>
+            <p>📘 Facebook<br>📸 Instagram<br>💬 WhatsApp</p>
+        </div>
+    </div>
+    <div class="footer-bottom">© 2025 K-Guidini - Tous droits réservés | Développé pour les étudiants de Koléa</div>
+</footer>
+
+<script src="script.js" defer></script>
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+ integrity="sha256-nMNlpO1Lt40+1VZPoYwH0c1p8s04bNns5s0q+oZxA1w=" crossorigin=""></script>
+</body>
+</html>
